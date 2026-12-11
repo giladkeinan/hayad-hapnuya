@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>היד הפנויה</title>
+<meta name="description" content="היד הפנויה: תרגול פשוט של מודעות עצמית שמתחיל בשחרור יד שמחזיקה משהו ללא צורך.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">דלג לתוכן</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#/">היד הפנויה</a>
+    <nav aria-label="ניווט ראשי">
+      <ul class="nav">
+        <li><a href="#/">בית</a></li>
+        <li><a href="#/idea">הרעיון</a></li>
+        <li><a href="#/practice">תרגול</a></li>
+        <li><a href="#/examples">דוגמאות</a></li>
+        <li><a href="#/journal">יומן</a></li>
+        <li><a href="#/about">אודות</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <!-- בית -->
+  <section data-page="home">
+    <div class="hero">
+      <h1>היד הפנויה</h1>
+      <p class="lead">תרגול פשוט של מודעות עצמית, שמתחיל ביד שלך.</p>
+      <p>הרימו את הטלפון, הכוס או העט לפני כמה דקות? בדקו עכשיו: האם היד עדיין מחזיקה בו, אף שכבר אין בו צורך?</p>
+      <p>אם כן, זה הרגע לתרגל. שלושה שלבים: <strong>שחרור</strong>, <strong>שאלה</strong>, <strong>בחירה</strong>.</p>
+      <p class="actions">
+        <a class="btn primary" href="#/practice">להתחיל תרגול</a>
+        <a class="btn" href="#/idea">מה הרעיון?</a>
+      </p>
+    </div>
+    <ol class="steps-preview">
+      <li><h2>1. שחרור</h2><p>מניחים את מה שהיד מחזיקה ללא צורך, ומרגישים את היד הפנויה.</p></li>
+      <li><h2>2. שאלה</h2><p>שואלים: מה עוד אני מחזיק עכשיו ללא צורך?</p></li>
+      <li><h2>3. בחירה</h2><p>בוחרים מה להמשיך להחזיק, ומה אפשר להניח.</p></li>
+    </ol>
+  </section>
+
+  <!-- הרעיון -->
+  <section data-page="idea" hidden>
+    <h1>הרעיון</h1>
+    <p class="lead">יד שמחזיקה משהו שכבר אין בו צורך היא סימן קטן לכך שהקשב נמצא במקום אחר.</p>
+    <p>במהלך היום אנחנו מרימים כלים ומכשירים: טלפון, עט, כוס, שלט, מפתחות, עכבר. סיימנו את הפעולה, אבל היד ממשיכה להחזיק. היא עושה זאת באופן אוטומטי, בלי שהחלטנו על כך.</p>
+    <p>הרגע שבו שמים לב לכך הוא רגע של מודעות. אין צורך בזמן מיוחד, במקום שקט או בהכנה. היד עצמה היא התזכורת.</p>
+    <h2>שלושת השלבים</h2>
+    <dl class="defs">
+      <dt>שחרור</dt>
+      <dd>מניחים את החפץ. מרגישים את היד הפנויה: המשקל שירד, האוויר על כף היד, האצבעות שנפתחות.</dd>
+      <dt>שאלה</dt>
+      <dd>שואלים: מה עוד אני מחזיק עכשיו ללא צורך? אולי מתח בכתפיים, לסת קפוצה, מחשבה שחוזרת, דאגה לגבי מחר.</dd>
+      <dt>בחירה</dt>
+      <dd>בוחרים: מה מזה אני רוצה להמשיך להחזיק, ומה אפשר להניח כרגע? לא חייבים לשחרר הכול. מספיק לבחור במודע.</dd>
+    </dl>
+    <h2>למי זה מתאים</h2>
+    <p>לכל אדם, בכל מקום ובכל שעה. מי שמתרגל מדיטציה או מיינדפולנס יכול להשתמש בזה כעוגן קצר באמצע היום, בין ישיבה לישיבה.</p>
+    <p class="actions"><a class="btn primary" href="#/practice">לנסות עכשיו</a></p>
+  </section>
+
+  <!-- תרגול -->
+  <section data-page="practice" hidden>
+    <h1>תרגול מודרך</h1>
+
+    <div id="pr-intro">
+      <p class="lead">שלושה שלבים, כדקה וחצי בסך הכול.</p>
+      <p>לפני שמתחילים: האם יש משהו ביד שלך עכשיו? אם כן, השאירו אותו שם לרגע.</p>
+      <fieldset class="options">
+        <legend>אורך התרגול</legend>
+        <label><input type="radio" name="len" value="short"> קצר (כ-45 שניות)</label>
+        <label><input type="radio" name="len" value="normal" checked> רגיל (כדקה וחצי)</label>
+        <label><input type="radio" name="len" value="long"> ארוך (כ-3 דקות)</label>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="pr-sound" checked> צליל עדין בין השלבים</label>
+      <p class="actions"><button class="btn primary" id="pr-start" type="button">להתחיל</button></p>
+    </div>
+
+    <div id="pr-run" hidden>
+      <p class="step-count" id="pr-count"></p>
+      <h2 id="pr-title" tabindex="-1"></h2>
+      <p class="step-text" id="pr-text"></p>
+      <div class="timer" role="timer" aria-live="off">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring" id="pr-ring" cx="60" cy="60" r="52"/>
+        </svg>
+        <span id="pr-time">0</span>
+      </div>
+      <p class="actions">
+        <button class="btn" id="pr-pause" type="button">השהיה</button>
+        <button class="btn" id="pr-next" type="button">לשלב הבא</button>
+        <button class="btn link" id="pr-stop" type="button">לעצור</button>
+      </p>
+      <p class="sr-only" aria-live="polite" id="pr-live"></p>
+    </div>
+
+    <div id="pr-done" hidden>
+      <h2 tabindex="-1" id="pr-done-title">סיימת</h2>
+      <p>רוצה לרשום בקצרה מה שחררת ומה בחרת? הרישום נשמר רק בדפדפן שלך, במכשיר הזה.</p>
+      <form id="pr-form" class="journal-form">
+        <label for="f-release">מה שחררתי</label>
+        <input id="f-release" type="text" maxlength="200" placeholder="למשל: הטלפון, הכתפיים">
+        <label for="f-choice">מה בחרתי</label>
+        <input id="f-choice" type="text" maxlength="200" placeholder="למשל: להמשיך בעבודה בלי לבדוק הודעות">
+        <p class="actions">
+          <button class="btn primary" type="submit">לשמור ביומן</button>
+          <button class="btn" type="button" id="pr-again">לתרגל שוב</button>
+        </p>
+      </form>
+      <p id="pr-saved" class="note" role="status"></p>
+    </div>
+  </section>
+
+  <!-- דוגמאות -->
+  <section data-page="examples" hidden>
+    <h1>דוגמאות מהיום-יום</h1>
+    <p class="lead">היד הפנויה מחכה בהרבה רגעים קטנים.</p>
+    <ul class="cards">
+      <li><h2>הטלפון אחרי שיחה</h2><p>השיחה הסתיימה, והטלפון עדיין ביד. מניחים אותו על השולחן ושואלים: מה עוד נשאר איתי מהשיחה?</p></li>
+      <li><h2>הכוס אחרי לגימה</h2><p>שתית, והכוס נשארה בין האצבעות. מניחים אותה ומרגישים את החום או הקור שנשאר בכף היד.</p></li>
+      <li><h2>העכבר בזמן קריאה</h2><p>קוראים מסמך ארוך, והיד לופתת את העכבר. משחררים אותו ובודקים את הכתף ואת פרק היד.</p></li>
+      <li><h2>ההגה ברמזור</h2><p>המכונית עומדת, והידיים לוחצות על ההגה. מרפים את האחיזה ונושמים. (רק כשהרכב עומד ובטוח.)</p></li>
+      <li><h2>המפתחות בכניסה הביתה</h2><p>הדלת כבר פתוחה, והמפתחות עדיין ביד. תולים אותם ושואלים: מה אני מביא איתי הביתה מהיום?</p></li>
+      <li><h2>העט בישיבה</h2><p>סיימת לכתוב, והעט ממשיך להסתובב בין האצבעות. מניחים אותו ומקשיבים לדובר.</p></li>
+      <li><h2>השלט מול הטלוויזיה</h2><p>בחרת מה לראות, והשלט עדיין ביד. מניחים אותו ובוחרים לצפות, במקום לחפש.</p></li>
+      <li><h2>שקית הקניות</h2><p>הגעת הביתה, והשקית עדיין תלויה על האצבעות. מניחים אותה ומרגישים את ההקלה.</p></li>
+    </ul>
+  </section>
+
+  <!-- יומן -->
+  <section data-page="journal" hidden>
+    <h1>היומן שלי</h1>
+    <p>הרשומות נשמרות רק בדפדפן הזה, במכשיר הזה. אף אחד אחר לא רואה אותן, והן לא נשלחות לשום מקום.</p>
+    <form id="j-form" class="journal-form">
+      <label for="j-release">מה שחררתי</label>
+      <input id="j-release" type="text" maxlength="200">
+      <label for="j-choice">מה בחרתי</label>
+      <input id="j-choice" type="text" maxlength="200">
+      <p class="actions"><button class="btn primary" type="submit">להוסיף רשומה</button></p>
+    </form>
+    <p id="j-status" class="note" role="status"></p>
+    <h2>רשומות קודמות</h2>
+    <p id="j-empty" class="note">עדיין אין רשומות.</p>
+    <ol id="j-list" class="entries" reversed></ol>
+    <p class="actions"><button class="btn link" id="j-clear" type="button" hidden>למחוק את כל הרשומות</button></p>
+  </section>
+
+  <!-- אודות -->
+  <section data-page="about" hidden>
+    <h1>אודות</h1>
+    <p>"היד הפנויה" נולד מתצפית פשוטה: אחרי שאנחנו מסיימים להשתמש בכלי או במכשיר, אחת הידיים ממשיכה לא פעם להחזיק בו, ללא צורך באותו רגע.</p>
+    <p>הרגע הזה הוא הזדמנות. שחרור היד מחזיר את תשומת הלב לגוף ולרגע הנוכחי, ומשם אפשר לשאול מה עוד אנחנו מחזיקים ללא צורך, ולבחור.</p>
+    <p>האתר חינמי, בלי הרשמה ובלי מעקב. היומן נשמר רק במכשיר שלך.</p>
+    <p class="note">התרגול אינו תחליף לטיפול רפואי או נפשי.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p>היד הפנויה · שחרור, שאלה, בחירה</p></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

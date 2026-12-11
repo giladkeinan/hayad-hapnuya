@@ -1,0 +1,194 @@
+(function () {
+  'use strict';
+
+  /* ---------- ניתוב hash ---------- */
+  var TITLES = { home: 'בית', idea: 'הרעיון', practice: 'תרגול', examples: 'דוגמאות', journal: 'יומן', about: 'אודות' };
+  var pages = document.querySelectorAll('[data-page]');
+  var navLinks = document.querySelectorAll('.nav a');
+  var firstLoad = true;
+
+  function route() {
+    var name = (location.hash.replace(/^#\/?/, '') || 'home').split('/')[0];
+    if (!TITLES[name]) name = 'home';
+    pages.forEach(function (p) { p.hidden = p.dataset.page !== name; });
+    navLinks.forEach(function (a) {
+      var target = a.getAttribute('href').replace(/^#\/?/, '') || 'home';
+      if (target === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.title = name === 'home' ? 'היד הפנויה' : TITLES[name] + ' · היד הפנויה';
+    if (name !== 'practice') stopPractice();
+    if (name === 'journal') renderJournal();
+    if (!firstLoad) { window.scrollTo(0, 0); document.getElementById('main').focus(); }
+    firstLoad = false;
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- יומן (localStorage בלבד) ---------- */
+  var KEY = 'hayad-hapnuya-journal';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+  function addEntry(release, choice) {
+    release = release.trim(); choice = choice.trim();
+    if (!release && !choice) return null;
+    var list = load();
+    list.push({ t: Date.now(), r: release, c: choice });
+    return save(list);
+  }
+  var dateFmt = new Intl.DateTimeFormat('he-IL', { dateStyle: 'medium', timeStyle: 'short' });
+
+  function renderJournal() {
+    var list = load();
+    var ol = document.getElementById('j-list');
+    ol.textContent = '';
+    document.getElementById('j-empty').hidden = list.length > 0;
+    document.getElementById('j-clear').hidden = list.length === 0;
+    list.slice().reverse().forEach(function (e) {
+      var li = document.createElement('li');
+      var time = document.createElement('time');
+      time.dateTime = new Date(e.t).toISOString();
+      time.textContent = dateFmt.format(e.t);
+      li.appendChild(time);
+      if (e.r) li.appendChild(line('שחררתי: ', e.r));
+      if (e.c) li.appendChild(line('בחרתי: ', e.c));
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'btn link del'; del.textContent = 'למחוק';
+      del.setAttribute('aria-label', 'למחוק את הרשומה מ-' + dateFmt.format(e.t));
+      del.addEventListener('click', function () {
+        save(load().filter(function (x) { return x.t !== e.t; }));
+        renderJournal();
+        status('j-status', 'הרשומה נמחקה.');
+      });
+      li.appendChild(del);
+      ol.appendChild(li);
+    });
+  }
+  function line(label, text) {
+    var p = document.createElement('p'); p.style.margin = '0';
+    var b = document.createElement('strong'); b.textContent = label;
+    p.appendChild(b); p.appendChild(document.createTextNode(text));
+    return p;
+  }
+  function status(id, msg) { document.getElementById(id).textContent = msg; }
+
+  document.getElementById('j-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var r = document.getElementById('j-release'), c = document.getElementById('j-choice');
+    var ok = addEntry(r.value, c.value);
+    if (ok === null) { status('j-status', 'כתבו משהו באחד השדות.'); return; }
+    if (!ok) { status('j-status', 'לא ניתן לשמור בדפדפן הזה.'); return; }
+    r.value = ''; c.value = '';
+    renderJournal();
+    status('j-status', 'הרשומה נשמרה.');
+  });
+  document.getElementById('j-clear').addEventListener('click', function () {
+    if (!confirm('למחוק את כל הרשומות ביומן? אי אפשר לשחזר אותן.')) return;
+    save([]); renderJournal(); status('j-status', 'כל הרשומות נמחקו.');
+  });
+
+  /* ---------- תרגול מודרך ---------- */
+  var STEPS = [
+    { title: 'שחרור', text: 'הניחו את מה שהיד מחזיקה ללא צורך. שימו לב ליד הפנויה: המשקל שירד, האוויר על כף היד, האצבעות שנפתחות.' },
+    { title: 'שאלה', text: 'שאלו את עצמכם: מה עוד אני מחזיק עכשיו ללא צורך? מתח בכתפיים, בלסת, בבטן? מחשבה שחוזרת? דאגה?' },
+    { title: 'בחירה', text: 'בחרו: מה מזה אני רוצה להמשיך להחזיק, ומה אפשר להניח כרגע? לא חייבים לשחרר הכול. מספיק לבחור במודע.' }
+  ];
+  var LENGTHS = { short: 15, normal: 30, long: 60 };
+  var CIRC = 326.73;
+
+  var el = function (id) { return document.getElementById(id); };
+  var state = { step: 0, left: 0, total: 0, timer: null, paused: false };
+  var audioCtx = null;
+
+  function chime() {
+    if (!el('pr-sound').checked) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain(), now = audioCtx.currentTime;
+      o.type = 'sine'; o.frequency.value = 528;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.18, now + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now); o.stop(now + 2.3);
+    } catch (e) { /* בלי צליל */ }
+  }
+
+  function show(which) {
+    ['pr-intro', 'pr-run', 'pr-done'].forEach(function (id) { el(id).hidden = id !== which; });
+  }
+
+  function startStep(i) {
+    state.step = i;
+    var len = document.querySelector('input[name="len"]:checked').value;
+    state.total = state.left = LENGTHS[len] || 30;
+    state.paused = false;
+    el('pr-pause').textContent = 'השהיה';
+    el('pr-count').textContent = 'שלב ' + (i + 1) + ' מתוך ' + STEPS.length;
+    el('pr-title').textContent = STEPS[i].title;
+    el('pr-text').textContent = STEPS[i].text;
+    el('pr-next').textContent = i === STEPS.length - 1 ? 'לסיים' : 'לשלב הבא';
+    el('pr-live').textContent = 'שלב ' + (i + 1) + ': ' + STEPS[i].title + '. ' + STEPS[i].text;
+    var ring = el('pr-ring');
+    ring.style.transition = 'none'; ring.style.strokeDashoffset = 0;
+    ring.getBoundingClientRect();
+    ring.style.transition = '';
+    paint();
+    el('pr-title').focus();
+    chime();
+  }
+
+  function paint() {
+    el('pr-time').textContent = state.left;
+    el('pr-ring').style.strokeDashoffset = CIRC * (1 - state.left / state.total);
+  }
+
+  function tick() {
+    if (state.paused) return;
+    state.left -= 1;
+    if (state.left <= 0) { state.left = 0; paint(); next(); return; }
+    paint();
+  }
+
+  function next() {
+    if (state.step < STEPS.length - 1) startStep(state.step + 1);
+    else finish();
+  }
+
+  function finish() {
+    clearInterval(state.timer); state.timer = null;
+    chime();
+    show('pr-done');
+    el('pr-saved').textContent = '';
+    el('pr-done-title').focus();
+  }
+
+  function stopPractice() {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    if (!el('pr-run').hidden) show('pr-intro');
+  }
+
+  el('pr-start').addEventListener('click', function () {
+    show('pr-run');
+    startStep(0);
+    clearInterval(state.timer);
+    state.timer = setInterval(tick, 1000);
+  });
+  el('pr-pause').addEventListener('click', function () {
+    state.paused = !state.paused;
+    this.textContent = state.paused ? 'להמשיך' : 'השהיה';
+    el('pr-live').textContent = state.paused ? 'התרגול מושהה' : 'התרגול ממשיך';
+  });
+  el('pr-next').addEventListener('click', next);
+  el('pr-stop').addEventListener('click', function () { stopPractice(); el('pr-start').focus(); });
+  el('pr-again').addEventListener('click', function () { show('pr-intro'); el('pr-start').focus(); });
+  el('pr-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var r = el('f-release'), c = el('f-choice');
+    var ok = addEntry(r.value, c.value);
+    if (ok === null) { el('pr-saved').textContent = 'כתבו משהו באחד השדות.'; return; }
+    if (!ok) { el('pr-saved').textContent = 'לא ניתן לשמור בדפדפן הזה.'; return; }
+    r.value = ''; c.value = '';
+    el('pr-saved').innerHTML = 'נשמר. <a href="#/journal">לצפייה ביומן</a>';
+  });
+
+  route();
+})();

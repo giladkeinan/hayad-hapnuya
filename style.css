@@ -78,6 +78,9 @@ h2 { font-size: 1.25rem; margin: 1.75rem 0 .5rem; }
 
 .defs dt { font-weight: 700; margin-top: 1rem; color: var(--accent); }
 .defs dd { margin: .2rem 0 0; }
+.defs dd p { margin: 0 0 .5rem; }
+.ask-list { margin: .3rem 0 0; padding-inline-start: 1.3rem; }
+.ask-list li { margin-bottom: .35rem; }
 
 .cards { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 

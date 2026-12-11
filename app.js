@@ -88,7 +88,12 @@
   /* ---------- תרגול מודרך ---------- */
   var STEPS = [
     { title: 'שחרור', text: 'הניחו את מה שהיד מחזיקה ללא צורך. שימו לב ליד הפנויה: המשקל שירד, האוויר על כף היד, האצבעות שנפתחות.' },
-    { title: 'שאלה', text: 'שאלו את עצמכם: מה עוד אני מחזיק עכשיו ללא צורך? מתח בכתפיים, בלסת, בבטן? מחשבה שחוזרת? דאגה?' },
+    { title: 'שאלה', text: 'שאלו את עצמכם: מה עוד אני מחזיק עכשיו ללא צורך? מתח בכתפיים, בלסת, בבטן? מחשבה שחוזרת? דאגה?',
+      intro: 'ומשם, תרגלו לשאול לשני כיוונים:',
+      more: [
+        ['פנימה:', 'מה מצב הרוח שלי? מה מטריד אותי? מה המטרה שלי ברגע הזה?'],
+        ['החוצה:', 'מה קורה סביבי? מה חדש במה שאני רואה? מה נמצא כאן תמיד, ועד היום לא הבחנתי בו?']
+      ] },
     { title: 'בחירה', text: 'בחרו: מה מזה אני רוצה להמשיך להחזיק, ומה אפשר להניח כרגע? לא חייבים לשחרר הכול. מספיק לבחור במודע.' }
   ];
   var LENGTHS = { short: 15, normal: 30, long: 60 };
@@ -125,8 +130,22 @@
     el('pr-count').textContent = 'שלב ' + (i + 1) + ' מתוך ' + STEPS.length;
     el('pr-title').textContent = STEPS[i].title;
     el('pr-text').textContent = STEPS[i].text;
+    var extra = el('pr-extra'), list = el('pr-extra-list'), spoken = '';
+    list.textContent = '';
+    if (STEPS[i].more) {
+      el('pr-extra-intro').textContent = STEPS[i].intro;
+      STEPS[i].more.forEach(function (m) {
+        var li = document.createElement('li'), b = document.createElement('strong');
+        b.textContent = m[0] + ' ';
+        li.appendChild(b); li.appendChild(document.createTextNode(m[1]));
+        list.appendChild(li);
+        spoken += ' ' + m[0] + ' ' + m[1];
+      });
+      spoken = ' ' + STEPS[i].intro + spoken;
+    }
+    extra.hidden = !STEPS[i].more;
     el('pr-next').textContent = i === STEPS.length - 1 ? 'לסיים' : 'לשלב הבא';
-    el('pr-live').textContent = 'שלב ' + (i + 1) + ': ' + STEPS[i].title + '. ' + STEPS[i].text;
+    el('pr-live').textContent = 'שלב ' + (i + 1) + ': ' + STEPS[i].title + '. ' + STEPS[i].text + spoken;
     var ring = el('pr-ring');
     ring.style.transition = 'none'; ring.style.strokeDashoffset = 0;
     ring.getBoundingClientRect();

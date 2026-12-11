@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>היד הפנויה</title>
 <meta name="description" content="היד הפנויה: תרגול פשוט של מודעות עצמית שמתחיל בשחרור יד שמחזיקה משהו ללא צורך.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">דלג לתוכן</a>
@@ -95,6 +95,10 @@
       <p class="step-count" id="pr-count"></p>
       <h2 id="pr-title" tabindex="-1"></h2>
       <p class="step-text" id="pr-text"></p>
+      <div class="step-extra" id="pr-extra" hidden>
+        <p id="pr-extra-intro"></p>
+        <ul class="ask-list" id="pr-extra-list"></ul>
+      </div>
       <div class="timer" role="timer" aria-live="off">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle class="ring-bg" cx="60" cy="60" r="52"/>
@@ -187,6 +191,6 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

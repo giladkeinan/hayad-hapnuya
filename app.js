@@ -7,7 +7,7 @@
   var T = {
     he: {
       site: 'היד הפנויה', locale: 'he-IL',
-      titles: { home: 'בית', idea: 'הרעיון', practice: 'תרגול', examples: 'דוגמאות', journal: 'יומן', parallels: 'מקבילות', about: 'אודות' },
+      titles: { home: 'בית', idea: 'הרעיון', practice: 'תרגול', examples: 'דוגמאות', advanced: 'יישומים מתקדמים', journal: 'יומן', parallels: 'מקבילות', about: 'אודות' },
       released: 'שחררתי: ', chose: 'בחרתי: ', thanked: 'הודיתי על: ',
       del: 'למחוק', delLabel: 'למחוק את הרשומה מ-',
       deleted: 'הרשומה נמחקה.', empty: 'כתבו משהו באחד השדות.', noSave: 'לא ניתן לשמור בדפדפן הזה.', saved: 'הרשומה נשמרה.',
@@ -32,7 +32,7 @@
     },
     en: {
       site: 'The Free Hand', locale: 'en-GB',
-      titles: { home: 'Home', idea: 'The idea', practice: 'Practice', examples: 'Examples', journal: 'Journal', parallels: 'Related practices', about: 'About' },
+      titles: { home: 'Home', idea: 'The idea', practice: 'Practice', examples: 'Examples', advanced: 'Advanced applications', journal: 'Journal', parallels: 'Related practices', about: 'About' },
       released: 'Released: ', chose: 'Chose: ', thanked: 'Grateful for: ',
       del: 'Delete', delLabel: 'Delete the entry from ',
       deleted: 'Entry deleted.', empty: 'Write something in one of the fields.', noSave: 'This browser cannot save entries.', saved: 'Entry saved.',

@@ -140,3 +140,8 @@ input[type="radio"], input[type="checkbox"] { width: 1.1rem; height: 1.1rem; acc
 .lang-switch:hover { color: var(--fg); border-color: var(--muted); }
 .header-end { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 [dir="ltr"] .par-links a::before { content: "\2197  "; }
+
+/* יישומים מתקדמים */
+.stage { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.4rem; margin: 1.5rem 0; }
+.stage h2 { margin-top: .1rem; }
+.stage h3 { font-size: 1.05rem; margin: 1.2rem 0 .3rem; }

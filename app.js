@@ -75,6 +75,14 @@
     });
     document.title = name === 'home' ? T.site : TITLES[name] + ' · ' + T.site;
     if (langSwitch) langSwitch.setAttribute('href', langBase + (name === 'home' ? '' : '#/' + name));
+    /* Google Analytics: צפייה לכל דף, עם נתיב נפרד לכל דף (בלי תוכן היומן) */
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_title: document.title,
+        page_location: location.origin + location.pathname + (name === 'home' ? '' : name),
+        language: LANG
+      });
+    }
     if (name !== 'practice') stopPractice();
     if (name === 'journal') renderJournal();
     if (!firstLoad) { window.scrollTo(0, 0); document.getElementById('main').focus(); }

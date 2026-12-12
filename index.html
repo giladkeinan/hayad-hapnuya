@@ -147,12 +147,14 @@
 
     <div id="pr-done" hidden>
       <h2 tabindex="-1" id="pr-done-title">סיימת</h2>
-      <p>רוצה לרשום בקצרה מה שחררת ומה בחרת? הרישום נשמר רק בדפדפן שלך, במכשיר הזה.</p>
+      <p>רוצה לרשום בקצרה מה שחררת, מה בחרת ועל מה הודית? הרישום נשמר רק בדפדפן שלך, במכשיר הזה.</p>
       <form id="pr-form" class="journal-form">
         <label for="f-release">מה שחררתי</label>
         <input id="f-release" type="text" maxlength="200" placeholder="למשל: הטלפון, הכתפיים">
         <label for="f-choice">מה בחרתי</label>
         <input id="f-choice" type="text" maxlength="200" placeholder="למשל: להמשיך בעבודה בלי לבדוק הודעות">
+        <label for="f-thanks">על מה הודיתי</label>
+        <input id="f-thanks" type="text" maxlength="200" placeholder="למשל: על כוס הקפה, על השיחה עם חבר">
         <p class="actions">
           <button class="btn primary" type="submit">לשמור ביומן</button>
           <button class="btn" type="button" id="pr-again">לתרגל שוב</button>
@@ -198,6 +200,8 @@
       <input id="j-release" type="text" maxlength="200">
       <label for="j-choice">מה בחרתי</label>
       <input id="j-choice" type="text" maxlength="200">
+      <label for="j-thanks">על מה הודיתי</label>
+      <input id="j-thanks" type="text" maxlength="200">
       <p class="actions"><button class="btn primary" type="submit">להוסיף רשומה</button></p>
     </form>
     <p id="j-status" class="note" role="status"></p>
@@ -239,6 +243,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

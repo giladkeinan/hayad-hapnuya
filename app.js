@@ -27,11 +27,13 @@
   var KEY = 'hayad-hapnuya-journal';
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
   function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
-  function addEntry(release, choice) {
-    release = release.trim(); choice = choice.trim();
-    if (!release && !choice) return null;
+  function addEntry(release, choice, thanks) {
+    release = release.trim(); choice = choice.trim(); thanks = (thanks || '').trim();
+    if (!release && !choice && !thanks) return null;
     var list = load();
-    list.push({ t: Date.now(), r: release, c: choice });
+    var entry = { t: Date.now(), r: release, c: choice };
+    if (thanks) entry.g = thanks;
+    list.push(entry);
     return save(list);
   }
   var dateFmt = new Intl.DateTimeFormat('he-IL', { dateStyle: 'medium', timeStyle: 'short' });
@@ -50,6 +52,7 @@
       li.appendChild(time);
       if (e.r) li.appendChild(line('שחררתי: ', e.r));
       if (e.c) li.appendChild(line('בחרתי: ', e.c));
+      if (e.g) li.appendChild(line('הודיתי על: ', e.g));
       var del = document.createElement('button');
       del.type = 'button'; del.className = 'btn link del'; del.textContent = 'למחוק';
       del.setAttribute('aria-label', 'למחוק את הרשומה מ-' + dateFmt.format(e.t));
@@ -72,11 +75,11 @@
 
   document.getElementById('j-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var r = document.getElementById('j-release'), c = document.getElementById('j-choice');
-    var ok = addEntry(r.value, c.value);
+    var r = document.getElementById('j-release'), c = document.getElementById('j-choice'), g = document.getElementById('j-thanks');
+    var ok = addEntry(r.value, c.value, g.value);
     if (ok === null) { status('j-status', 'כתבו משהו באחד השדות.'); return; }
     if (!ok) { status('j-status', 'לא ניתן לשמור בדפדפן הזה.'); return; }
-    r.value = ''; c.value = '';
+    r.value = ''; c.value = ''; g.value = '';
     renderJournal();
     status('j-status', 'הרשומה נשמרה.');
   });
@@ -202,11 +205,11 @@
   el('pr-again').addEventListener('click', function () { show('pr-intro'); el('pr-start').focus(); });
   el('pr-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var r = el('f-release'), c = el('f-choice');
-    var ok = addEntry(r.value, c.value);
+    var r = el('f-release'), c = el('f-choice'), g = el('f-thanks');
+    var ok = addEntry(r.value, c.value, g.value);
     if (ok === null) { el('pr-saved').textContent = 'כתבו משהו באחד השדות.'; return; }
     if (!ok) { el('pr-saved').textContent = 'לא ניתן לשמור בדפדפן הזה.'; return; }
-    r.value = ''; c.value = '';
+    r.value = ''; c.value = ''; g.value = '';
     el('pr-saved').innerHTML = 'נשמר. <a href="#/journal">לצפייה ביומן</a>';
   });
 

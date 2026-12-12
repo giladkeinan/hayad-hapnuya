@@ -2,7 +2,7 @@
   'use strict';
 
   /* ---------- ניתוב hash ---------- */
-  var TITLES = { home: 'בית', idea: 'הרעיון', practice: 'תרגול', examples: 'דוגמאות', journal: 'יומן', about: 'אודות' };
+  var TITLES = { home: 'בית', idea: 'הרעיון', practice: 'תרגול', examples: 'דוגמאות', journal: 'יומן', parallels: 'מקבילות', about: 'אודות' };
   var pages = document.querySelectorAll('[data-page]');
   var navLinks = document.querySelectorAll('.nav a');
   var firstLoad = true;

@@ -120,3 +120,17 @@ input[type="radio"], input[type="checkbox"] { width: 1.1rem; height: 1.1rem; acc
 .cards p.card-thanks { margin-top: .5rem; }
 .steps-preview p.card-thanks { margin-top: .5rem; }
 [hidden] { display: none !important; }
+
+/* מקבילות */
+.parallels { list-style: none; padding: 0; margin: 1rem 0 2rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.parallels > li { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.3rem; display: flex; flex-direction: column; }
+.parallels h3 { margin: .1rem 0 .1rem; font-size: 1.25rem; }
+.parallels p { margin: 0 0 .6rem; }
+.par-kicker { color: var(--accent); font-size: .85rem; font-weight: 600; letter-spacing: .01em; }
+.par-source { color: var(--muted); font-style: italic; }
+.par-links { list-style: none; padding: .7rem 0 0; margin: auto 0 0; border-top: 1px dashed var(--line); }
+.par-links li { margin-bottom: .3rem; }
+.par-links a::before { content: "↖ "; }
+.unique { background: var(--card); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.4rem; margin: 1rem 0 1.5rem; }
+.unique h2 { margin-top: 0; }
+.unique p:last-child { margin-bottom: 0; }

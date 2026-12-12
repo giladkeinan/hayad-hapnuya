@@ -134,3 +134,9 @@ input[type="radio"], input[type="checkbox"] { width: 1.1rem; height: 1.1rem; acc
 .unique { background: var(--card); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.4rem; margin: 1rem 0 1.5rem; }
 .unique h2 { margin-top: 0; }
 .unique p:last-child { margin-bottom: 0; }
+
+/* שפה / language */
+.lang-switch { font-size: .9rem; padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--muted); }
+.lang-switch:hover { color: var(--fg); border-color: var(--muted); }
+.header-end { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+[dir="ltr"] .par-links a::before { content: "\2197  "; }

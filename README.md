@@ -7,3 +7,5 @@
 האתר סטטי (HTML, CSS ו-JavaScript), בעברית ומימין לשמאל, עם ניתוב מבוסס hash. היומן נשמר רק ב-localStorage של הדפדפן.
 
 לצפייה: https://giladkeinan.github.io/hayad-hapnuya/
+
+גרסה באנגלית (The Free Hand): https://giladkeinan.github.io/hayad-hapnuya/en/ · הקובץ en/index.html משתמש באותם style.css ו-app.js, והטקסטים של הסקריפט בשתי השפות נמצאים ב-app.js.
